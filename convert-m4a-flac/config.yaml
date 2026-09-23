@@ -1,0 +1,50 @@
+# CAUTION: Converting a lossy AAC M4A to FLAC does not restore lost quality.
+# The result is larger and lossless only from the point of conversion onward.
+
+plugins: convert
+
+directory: /music
+library: /config/convert-m4a-flac/library.db
+threaded: yes
+
+import:
+    # Catalog the existing library without changing files, tags, or paths.
+    write: no
+    copy: no
+    move: no
+    link: no
+    hardlink: no
+    reflink: no
+    autotag: no
+    incremental: yes
+    resume: ask
+    duplicate_action: skip
+    log: /config/convert-m4a-flac/import.log
+
+convert:
+    # Conversion is manual. Nothing is transcoded during import.
+    auto: no
+    auto_keep: no
+    dest: /converted-m4a-flac
+    format: flac
+    formats:
+        flac:
+            command: ffmpeg -i $source -y -map 0:a:0 -vn -c:a flac -compression_level 8 $dest
+            extension: flac
+    copy_album_art: yes
+    embed: yes
+    write_metadata: yes
+    never_convert_lossy_files: no
+    force: no
+    keep_new: no
+    quiet: no
+
+# Preserve a conventional album layout in the separate conversion directory.
+paths:
+    "disctotal:2..": $albumartist/$album ($year)/CD$disc/$track $title
+    default: $albumartist/$album ($year)/$track $title
+    singleton: $albumartist/Non-Album/$title
+    comp: Compilations/$album ($year)/$track $title
+
+ui:
+    color: yes
