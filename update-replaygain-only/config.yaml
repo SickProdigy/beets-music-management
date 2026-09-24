@@ -1,0 +1,38 @@
+# ReplayGain-only maintenance profile for an existing music library.
+# Importing catalogs files without changing paths or metadata. ReplayGain tags
+# are written only when the explicit `beet replaygain` command is run.
+plugins: replaygain
+
+directory: /music
+library: /config/update-replaygain-only/library.db
+threaded: yes
+
+import:
+    write: no
+    copy: no
+    move: no
+    link: no
+    hardlink: no
+    reflink: no
+    autotag: no
+    incremental: yes
+    resume: ask
+    duplicate_action: skip
+    log: /config/update-replaygain-only/import.log
+
+replaygain:
+    auto: no
+    backend: ffmpeg
+    overwrite: yes
+    parallel_on_import: no
+    threads: 4
+    peak: true
+    # Beets expresses the ReplayGain reference as LUFS + 107. A value of 93
+    # therefore targets -14 LUFS. Use 89 here and below for standard -18 LUFS.
+    targetlevel: 93
+    r128_targetlevel: 93
+    r128: Opus
+    per_disc: no
+
+ui:
+    color: yes

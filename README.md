@@ -43,6 +43,13 @@ This maintenance profile improves metadata already inside a Lidarr-managed
 library. It writes tags in place while leaving all paths and filenames under
 Lidarr's control. Read its own README before running it against a library.
 
+### `update-replaygain-only`
+
+This maintenance profile catalogs an existing library without retagging it,
+then recalculates only track and album ReplayGain metadata when explicitly
+requested. It defaults to a -14 LUFS target for players without preamp controls
+and documents how to switch back to the standard -18 LUFS target.
+
 ### `convert-m4a-flac`
 
 This is an example Beets conversion profile for producing FLAC files from M4A
