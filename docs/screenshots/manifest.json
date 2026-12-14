@@ -1,0 +1,15 @@
+{
+  "screenshots": [
+    {
+      "file": "beets-music-management-overview.png",
+      "alt": "Beets beetroot logo connected to Lidarr, MusicBrainz and Navidrome logo tiles, with a music server, vinyl record and library folders",
+      "kind": "illustration",
+      "created": "2026-12-13",
+      "primary": true,
+      "public": true,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4e5d5bb81fcc3d4deac91542a9c2661ded6dc209d44049e2bbc6f01fa915afa7"
+    }
+  ]
+}

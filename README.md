@@ -1,5 +1,7 @@
 # Beets Music Management: Docker & Portainer Guide
 
+![Beets beetroot logo connected to Lidarr, MusicBrainz and Navidrome logo tiles, with a music server, vinyl record and library folders](docs/screenshots/beets-music-management-overview.png)
+
 Welcome!
 
 I struggled with Beets setup and wanted to share my configs, tips, and
